@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'DM Mono', monospace;
+  --f1-red: #E8002D;
+  --f1-red-hot: #FF1801;
+  --f1-gold: #FFD700;
+  --f1-carbon: #111111;
+  --f1-dark: #0A0A0A;
+  --f1-gray: #888888;
+  --f1-light: #CCCCCC;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--f1-dark);
+  color: #fff;
+  font-family: var(--font-body);
+  cursor: crosshair;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--f1-carbon);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--f1-red);
+}
+
+/* Selection */
+::selection {
+  background: var(--f1-red);
+  color: #fff;
+}
+
+/* Carbon fiber pattern */
+.carbon-texture {
+  background-color: #111;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+}
+
+/* Speed line decoration */
+.speed-line {
+  position: relative;
+  overflow: hidden;
+}
+.speed-line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--f1-red), transparent);
+  animation: speedLine 2.5s ease-in-out infinite;
+}
+@keyframes speedLine {
+  0% { left: -60%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { left: 110%; opacity: 0; }
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+.glitch::before {
+  color: var(--f1-red);
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+  transform: translateX(-2px);
+  animation: glitch1 4s infinite;
+}
+.glitch::after {
+  color: #00f0ff;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  transform: translateX(2px);
+  animation: glitch2 4s infinite;
+}
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+  92% { transform: translateX(-3px); opacity: 0.7; }
+  94% { transform: translateX(3px); opacity: 0; }
+  96% { transform: translateX(-2px); opacity: 0.6; }
+}
+@keyframes glitch2 {
+  0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+  91% { transform: translateX(3px); opacity: 0.7; }
+  93% { transform: translateX(-3px); opacity: 0; }
+  95% { transform: translateX(2px); opacity: 0.6; }
+}
+
+/* Rev bar animation */
+.rev-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--f1-red), var(--f1-gold));
+  animation: revBar 0s ease-out forwards;
+  animation-play-state: paused;
+}
+.rev-bar.animate {
+  animation-duration: 1.5s;
+  animation-play-state: running;
+}
+@keyframes revBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Telemetry number count */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sector divider */
+.sector-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,0,45,0.4), transparent);
+}
+
+/* Diagonal cut section */
+.diagonal-cut {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+.diagonal-cut-reverse {
+  clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Hover underline race style */
+.race-link {
+  position: relative;
+  text-decoration: none;
+}
+.race-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--f1-red);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.race-link:hover::after {
+  width: 100%;
+}
+
+/* DRS button style */
+.drs-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.drs-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.4s ease;
+}
+.drs-button:hover::before {
+  left: 100%;
+}
+
+/* Fade up stagger animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
